@@ -6,7 +6,7 @@ interface WasmModule {
   prefix_sum: (inputPtr: number, outputPtr: number, n: number) => void;
 }
 
-async function initWebGPU(): Promise<GPUDevice | null> {
+async function initWebGPU(): Promise<GPUDevice> {
   if (!navigator.gpu) {
     throw new Error('WebGPU not supported in this browser');
   }
@@ -40,7 +40,7 @@ async function loadWasm(): Promise<WasmModule | null> {
 }
 
 async function runComputeShader(device: GPUDevice, canvas: HTMLCanvasElement) {
-  const context = canvas.getContext('webgpu');
+  const context = canvas.getContext('webgpu')!;
   if (!context) throw new Error('Canvas WebGPU context not available');
 
   const format = navigator.gpu.getPreferredCanvasFormat();
