@@ -8,8 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "wasm:build": "cd wasm && wasm-pack build --target web --out-dir ../public/wasm",
-    "wasm:watch": "cd wasm && cargo watch -x \"build --target wasm32-unknown-unknown\"",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name=webgpu-wasm"
+    "wasm:watch": "cd wasm && cargo watch -x \"build --target wasm32-unknown-unknown\""
   },
   "devDependencies": {
     "typescript": "^5.4.0",
